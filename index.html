@@ -56,13 +56,6 @@ h1 {
     outline: none;
 }
 
-.address input {
-    border: none;
-    border-bottom: 1px solid #aaa;
-    padding: 4px;
-    width: 100%;
-}
-
 .section {
     background: #101b62;
     color: white;
@@ -96,16 +89,12 @@ h1 {
     font-weight: bold;
 }
 
-.highlight {
-    background: #fff000;
-}
-
 .total {
     border-top: 1px solid #333;
     font-weight: bold;
 }
 
-.profit {
+.highlight, .profit {
     background: #fff000;
     font-weight: bold;
 }
@@ -136,30 +125,86 @@ button {
     cursor: pointer;
 }
 
-@media print {
-    body {
-        background: white;
-        padding: 0;
-    }
+/* A4 ONE-PAGE PRINT SETTINGS */
 
-    .sheet {
-        box-shadow: none;
-        max-width: 100%;
-        padding: 15px;
+@page {
+    size: A4 portrait;
+    margin: 7mm;
+}
+
+@media print {
+    html, body {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        background: white;
     }
 
     .actions {
-        display: none;
+        display: none !important;
     }
 
-    input {
-        print-color-adjust: exact;
+    .sheet {
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+        font-size: 10px;
+    }
+
+    h1 {
+        font-size: 20px;
+        margin: 0 0 5px;
+    }
+
+    .top {
+        margin-bottom: 5px;
+        font-size: 10px;
+    }
+
+    .form-box {
+        padding: 5px;
+        width: 160px;
+    }
+
+    .form-box input {
+        font-size: 11px;
+    }
+
+    .section {
+        font-size: 10px;
+        padding: 4px 7px;
+        margin-top: 5px;
+        break-after: avoid;
+    }
+
+    .row {
+        font-size: 9px;
+        padding: 2px 7px;
+        grid-template-columns: 1fr 85px 100px;
+        gap: 5px;
+        min-height: 14px;
+    }
+
+    .row input {
+        padding: 1px;
+        font-size: 9px;
+        min-width: 0;
+    }
+
+    .footer {
+        margin-top: 7px;
+        font-size: 9px;
+    }
+
+    .section, .row, .form-box {
+        break-inside: avoid;
+    }
+
+    * {
         -webkit-print-color-adjust: exact;
-    }
-
-    @page {
-        size: letter portrait;
-        margin: 0.35in;
+        print-color-adjust: exact;
     }
 }
 </style>
@@ -176,7 +221,7 @@ button {
 <h1>Valuation Sheet</h1>
 
 <div class="top">
-    <div class="address">
+    <div>
         <strong>Southside Texaco</strong><br>
         3740 Hwy 77 Southside, AL 35907
     </div>
@@ -190,126 +235,89 @@ button {
 <div class="section">SALES PER MONTH (Monthly Average)</div>
 
 <div class="row header">
-    <span></span>
-    <span></span>
-    <span>Totals</span>
+    <span></span><span></span><span>Totals</span>
 </div>
 
 <div class="row">
-    <span>Gasoline Volume (Gallons)</span>
-    <input>
-    <input>
+    <span>Gasoline Volume (Gallons)</span><input><input>
 </div>
 <div class="row">
-    <span>Diesel Volume (Gallons)</span>
-    <input>
-    <input>
+    <span>Diesel Volume (Gallons)</span><input><input>
 </div>
 <div class="row">
-    <span>Convenience Sales</span>
-    <input>
-    <input>
+    <span>Convenience Sales</span><input><input>
 </div>
 
 <div class="section">MARGIN PER MONTH</div>
 
 <div class="row header">
-    <span></span>
-    <span>Margin</span>
-    <span>Totals</span>
+    <span></span><span>Margin</span><span>Totals</span>
 </div>
 
 <div class="row">
-    <span>Gasoline (CPG)</span>
-    <input>
-    <input>
+    <span>Gasoline (CPG)</span><input><input>
 </div>
 <div class="row">
-    <span>Diesel (CPG)</span>
-    <input>
-    <input>
+    <span>Diesel (CPG)</span><input><input>
 </div>
 <div class="row">
-    <span>Convenience Sales</span>
-    <input>
-    <input>
+    <span>Convenience Sales</span><input><input>
 </div>
 <div class="row total">
-    <span>Total Gross Margin</span>
-    <input>
-    <input>
+    <span>Total Gross Margin</span><input><input>
 </div>
 
 <div class="section">OPERATING EXPENSES PER MONTH</div>
 
 <div class="row header">
-    <span></span>
-    <span>% of Total Gross Margin</span>
-    <span>$</span>
+    <span></span><span>% of Total Gross Margin</span><span>$</span>
 </div>
 
 <div id="expenses"></div>
 
 <div class="row total">
-    <span>Total Operating Expenses</span>
-    <input>
-    <input>
+    <span>Total Operating Expenses</span><input><input>
 </div>
 
 <div class="section">GROSS PROFIT</div>
-    
 
 <div class="row profit">
     <span>Monthly Gross Profit Before Tax & Other Expenses</span>
-    <input>
-    <input>
+    <input><input>
 </div>
 
 <div class="section">OTHER INCOME & EXPENSES</div>
 
 <div class="row">
-    <span>Estimated Monthly Loan Payment</span>
-    <input>
-    <input>
+    <span>Estimated Monthly Loan Payment</span><input><input>
 </div>
 
 <div class="section">NET INCOME</div>
 
 <div class="row profit">
-    <span>Monthly Net Profit Before Tax</span>
-    <input>
-    <input>
+    <span>Monthly Net Profit Before Tax</span><input><input>
 </div>
 <div class="row profit">
-    <span>Annual Net Profit Before Tax</span>
-    <input>
-    <input>
+    <span>Annual Net Profit Before Tax</span><input><input>
 </div>
 
 <div class="section">STORE VALUATION</div>
 
 <div class="row">
-    <span>Business Value</span>
-    <input>
-    <input>
+    <span>Business Value</span><input><input>
 </div>
 <div class="row">
     <span>Store Property (Including Gas Pumps, Tanks, Canopy)</span>
-    <input>
-    <input>
+    <input><input>
 </div>
 <div class="row">
-    <span>Rental Building Property</span>
-    <input>
-    <input>
+    <span>Rental Building Property</span><input><input>
 </div>
 
 <div class="section">STORE SELLING PRICE</div>
 
 <div class="row final">
-    <span>Total Value</span>
-    <input>
-    <input>
+    <span>Total Value</span><input><input>
 </div>
 
 <div class="footer">
@@ -353,4 +361,3 @@ expenseNames.forEach(name => {
 
 </body>
 </html>
-
